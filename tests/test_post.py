@@ -119,3 +119,14 @@ def test_low_stock_asks_for_more(root):
     (root / "config.json").write_text(json.dumps({**c, "low_stock": 5}))
     go(root, Fake())
     assert "Only 2 Reels left" in (root / "needs-you.md").read_text()
+
+
+def test_early_skips_the_wait_but_never_the_one_a_day_rule():
+    import datetime as dt
+    import post
+    now = dt.datetime(2026, 12, 9, 2, 0, tzinfo=post.IST)
+    q = [{"slug": "a", "status": "ready"}]
+    assert post.due(q, {"post_after": "19:00"}, now)[0] is None
+    assert post.due(q, {"post_after": "19:00"}, now, early=True)[0]["slug"] == "a"
+    q.insert(0, {"slug": "b", "status": "posted", "posted_at": "2026-12-09T01:00:00+05:30"})
+    assert post.due(q, {"post_after": "19:00"}, now, early=True)[0] is None

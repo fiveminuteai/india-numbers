@@ -2,6 +2,7 @@
 
   python post.py              post one Reel if it is due (does nothing unless config.json says "live": true)
   python post.py --dry-run    say what would be posted; calls nothing
+  python post.py --early      don't wait for the evening (still one a day)
   python post.py --now ISO    pretend it is this time (tests)
 
 Same Meta route as Five Minute AI (graph.facebook.com, system-user token in INSTAGRAM_TOKEN). Errors never hold a URL
@@ -105,10 +106,10 @@ def publish(http, cfg: dict, token: str, item: dict, sleep=time.sleep) -> dict:
     return {"id": mid, "permalink": link}
 
 
-def due(queue: list[dict], cfg: dict, now: dt.datetime) -> tuple[dict | None, str]:
+def due(queue: list[dict], cfg: dict, now: dt.datetime, early: bool = False) -> tuple[dict | None, str]:
     """The Reel to post now, or None and why not."""
     now = now.astimezone(IST)
-    if now.strftime("%H:%M") < cfg["post_after"]:
+    if not early and now.strftime("%H:%M") < cfg["post_after"]:
         return None, f"before {cfg['post_after']} India time"
     if any((q.get("posted_at") or "")[:10] == now.date().isoformat() for q in queue):
         return None, "today's Reel is already out"
@@ -116,11 +117,12 @@ def due(queue: list[dict], cfg: dict, now: dt.datetime) -> tuple[dict | None, st
     return item, "" if item else "no Reel is ready"
 
 
-def run(root: Path, http, token: str, now: dt.datetime, dry: bool = False, sleep=time.sleep) -> tuple[int, str]:
+def run(root: Path, http, token: str, now: dt.datetime, dry: bool = False, sleep=time.sleep,
+        early: bool = False) -> tuple[int, str]:
     cfg = json.loads((root / "config.json").read_text(encoding="utf-8"))
     qpath = root / "queue.json"
     queue = json.loads(qpath.read_text(encoding="utf-8"))
-    item, why = due(queue, cfg, now)
+    item, why = due(queue, cfg, now, early)
     left = sum(q["status"] == "ready" for q in queue)
     if dry:
         return 0, (f"DRY RUN: would post {item['slug']}" if item else f"DRY RUN: nothing ({why})") + f"; {left} ready"
@@ -150,10 +152,11 @@ def run(root: Path, http, token: str, now: dt.datetime, dry: bool = False, sleep
 def main(argv=None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--early", action="store_true")
     p.add_argument("--now")
     a = p.parse_args(argv)
     now = dt.datetime.fromisoformat(a.now) if a.now else dt.datetime.now(IST)
-    code, msg = run(ROOT, Http(), os.environ.get("INSTAGRAM_TOKEN", ""), now, a.dry_run)
+    code, msg = run(ROOT, Http(), os.environ.get("INSTAGRAM_TOKEN", ""), now, a.dry_run, early=a.early)
     print(msg)
     return code
 
