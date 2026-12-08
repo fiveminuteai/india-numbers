@@ -84,7 +84,28 @@ export class Clock {
     console.log(r);
     await st.put("last", `${new Date().toISOString()} ${r}`);
   }
-  async fetch() {                               // status: posts nothing; starts the timer if it isn't running
+  async fetch(req) {
+    if (new URL(req.url).pathname === "/rehearse") return this.rehearse();
+    return this.status();
+  }
+  // Only when deployed with --var REHEARSE:yes, once in ten minutes: the next Reel, all the way except publishing.
+  async rehearse() {
+    const st = this.state.storage;
+    if (Date.now() - ((await st.get("rehearsed")) || 0) < 600e3) return new Response("wait\n", { status: 429 });
+    await st.put("rehearsed", Date.now());
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    try {
+      const { cfg, item } = await plan(this.env, fetch, Date.now() + 86400e3);    // what tomorrow would post
+      const out = [];
+      for (const base of [this.env.BASE, cfg.media_base]) {
+        const t = Date.now();
+        try { await prepare(this.env, fetch, cfg.instagram_id, item, `${base}/${item.slug}.mp4`, sleep); out.push(`${item.slug} from ${base === this.env.BASE ? "Cloudflare" : "GitHub"}: ready in ${Math.round((Date.now() - t) / 1000)} s`); }
+        catch (e) { out.push(`FAILED: ${safe(e.message)}`); }
+      }
+      return new Response(out.join("\n") + "\nnothing published\n");
+    } catch (e) { return new Response(`FAILED: ${safe(e.message)}\n`); }
+  }
+  async status() {                              // status: posts nothing; starts the timer if it isn't running
     const st = this.state.storage;
     let at = await st.getAlarm();
     if (!at) await st.setAlarm(at = next(Date.now()));
@@ -104,7 +125,8 @@ last ${(await st.get("last")) || "none yet"}
 
 export default {
   async fetch(req, env) {
-    if (new URL(req.url).pathname !== "/status") return new Response("not found", { status: 404 });
+    const path = new URL(req.url).pathname;
+    if (path !== "/status" && !(path === "/rehearse" && env.REHEARSE === "yes")) return new Response("not found", { status: 404 });
     return env.CLOCK.get(env.CLOCK.idFromName("clock")).fetch(req);
   },
 };
