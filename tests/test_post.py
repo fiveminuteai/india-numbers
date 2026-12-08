@@ -130,3 +130,16 @@ def test_early_skips_the_wait_but_never_the_one_a_day_rule():
     assert post.due(q, {"post_after": "19:00"}, now, early=True)[0]["slug"] == "a"
     q.insert(0, {"slug": "b", "status": "posted", "posted_at": "2026-12-09T01:00:00+05:30"})
     assert post.due(q, {"post_after": "19:00"}, now, early=True)[0] is None
+
+
+def test_a_reel_cloudflare_already_posted_today_means_nothing_more_goes_out(root):
+    h = Fake(recent=[{"id": "9", "caption": "cap a", "permalink": "p", "timestamp": "2026-12-12T13:30:40+0000"}])
+    code, msg = go(root, h)
+    assert code == 0 and "already on Instagram: a" in msg and h.published() == 0
+    assert status(root)["a"] == "posted" and status(root)["b"] == "ready"
+
+
+def test_a_reel_cloudflare_posted_yesterday_is_recorded_and_the_next_goes_out(root):
+    h = Fake(recent=[{"id": "9", "caption": "cap a", "permalink": "p", "timestamp": "2026-12-11T13:30:40+0000"}])
+    assert go(root, h)[0] == 0 and h.published() == 1
+    assert status(root) == {"held": "hold", "a": "posted", "b": "posted", "c": "ready"}

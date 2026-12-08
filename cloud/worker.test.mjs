@@ -1,0 +1,42 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { run } from "./worker.mjs";
+
+const NOW = Date.parse("2026-12-12T13:30:00Z");            // 19:00 India time
+function world({ page = [], github = true, live = true, assetOk = true, status = "FINISHED", queue, late } = {}) {
+  const calls = [];
+  const files = { "config.json": { live, instagram_id: "1", media_base: "https://gh" },
+    "queue.json": queue || [{ slug: "h", caption: "H", bytes: 5, status: "hold" }, { slug: "a", caption: "A", bytes: 5, status: "ready" }, { slug: "b", caption: "B", bytes: 5, status: "ready" }] };
+  const js = (d, s = 200) => new Response(JSON.stringify(d), { status: s });
+  const f = async (url, init = {}) => {
+    url = String(url); calls.push([init.method || "GET", url, String(init.body || "")]);
+    if (url.startsWith("https://raw.")) { if (!github) throw new Error("down"); return js(files[url.split("/").pop()]); }
+    if (init.method === "HEAD") return new Response(null, { status: assetOk ? 200 : 404, headers: { "content-length": "5" } });
+    if (url.includes("/1/media?")) { const n = calls.filter((c) => c[1].includes("/1/media?")).length; return js({ data: late && n > 1 ? late : page }); }
+    if (url.endsWith("media_publish")) return js({ id: "M" });
+    if (url.endsWith("/1/media")) return js({ id: "C" });
+    return js({ status_code: status });
+  };
+  const env = { INSTAGRAM_TOKEN: "SECRET", BASE: "https://cf", ASSETS: { fetch: async (r) => js(files[new URL(r.url).pathname.slice(1)]) } };
+  return { go: (now = NOW) => run(env, f, now, async () => {}), calls, pub: () => calls.filter((c) => c[1].endsWith("media_publish")).length };
+}
+test("posts the first ready Reel, skips a held one, labels it AI, keeps the token out of URLs", async () => {
+  const w = world(); assert.equal(await w.go(), "posted a"); assert.equal(w.pub(), 1);
+  const c = w.calls.find((c) => c[0] === "POST" && c[1].endsWith("/1/media"))[2];
+  assert.match(c, /is_ai_generated=true/); assert.match(c, /cf%2Fa\.mp4/);
+  assert.ok(w.calls.every((c) => !(c[1] + c[2]).includes("SECRET")));
+});
+test("GitHub completely down: still posts, from the copy here", async () => { const w = world({ github: false }); assert.equal(await w.go(), "posted a"); });
+test("our video missing: uses GitHub's", async () => { const w = world({ assetOk: false }); await w.go(); assert.ok(w.calls.some((c) => c[2].includes("gh%2Fa.mp4"))); });
+test("already out today: nothing", async () => { const w = world({ page: [{ caption: "A", timestamp: "2026-12-11T20:00:00+0000" }] }); await w.go(); assert.equal(w.pub(), 0); });   // 01:30 on the 12th in India
+test("out yesterday: the next one, even from an old queue", async () => { const w = world({ page: [{ caption: "A", timestamp: "2026-12-11T13:30:00+0000" }] }); assert.equal(await w.go(), "posted b"); });
+test("switched off: nothing", async () => { const w = world({ live: false }); await w.go(); assert.equal(w.pub(), 0); });
+test("GitHub posted it while we waited: nothing", async () => { const w = world({ late: [{ caption: "A", timestamp: "2026-12-12T13:31:00+0000" }] }); await w.go(); assert.equal(w.pub(), 0); });
+test("a bad video is an error, never a publish", async () => { const w = world({ status: "ERROR" }); await assert.rejects(w.go()); assert.equal(w.pub(), 0); });
+test("ten days away: ten different Reels, GitHub down throughout", async () => {
+  const page = [], queue = [...Array(13)].map((_, i) => ({ slug: `s${i}`, caption: `C${i}`, bytes: 5, status: "ready" }));
+  const out = [];
+  for (let d = 0; d < 11; d++) { const now = NOW + d * 86400e3, r = await world({ page, github: false, queue }).go(now);
+    out.push(r); page.unshift({ caption: `C${r.match(/\d+/)[0]}`, timestamp: new Date(now).toISOString() }); }
+  assert.equal(new Set(out).size, 11);
+});

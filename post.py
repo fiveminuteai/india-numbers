@@ -74,6 +74,22 @@ def find_posted(http, ig: str, token: str, caption: str) -> dict | None:
     return next((m for m in rows if (m.get("caption") or "").strip() == caption.strip()), None)
 
 
+def reconcile(http, ig: str, token: str, queue: list[dict]) -> list[str]:
+    """Mark Reels that are already on the page (the Cloudflare poster, or Pavan by hand, put them there)."""
+    rows = api(http, "GET", f"{ig}/media", "recent posts", fields="id,caption,permalink,timestamp", limit="25",
+               access_token=token).get("data") or []
+    found = []
+    for q in queue:
+        m = next((m for m in rows if q["status"] != "posted" and m.get("timestamp")
+                  and (m.get("caption") or "").strip() == q["caption"].strip()), None)
+        if m:
+            at = dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(IST)
+            q.update(status="posted", posted_at=at.isoformat(timespec="seconds"), media_id=m["id"],
+                     permalink=m.get("permalink"), error=None)
+            found.append(q["slug"])
+    return found
+
+
 def publish(http, cfg: dict, token: str, item: dict, sleep=time.sleep) -> dict:
     ig, url = cfg["instagram_id"], f"{cfg['media_base'].rstrip('/')}/{item['slug']}.mp4"
     found = find_posted(http, ig, token, item["caption"])    # always first: a lost record must not post twice
@@ -129,6 +145,16 @@ def run(root: Path, http, token: str, now: dt.datetime, dry: bool = False, sleep
     if not cfg["live"]:
         return 0, "switched off (config.json live: false)"
     needs, msg, code = [], why, 0
+    if item and cfg["instagram_id"] and token:
+        try:
+            there = reconcile(http, cfg["instagram_id"], token, queue)
+        except PostError:
+            there = []                                       # publish() checks again, and reports what is wrong
+        if there:
+            qpath.write_text(json.dumps(queue, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            left = sum(q["status"] == "ready" for q in queue)
+            item, why = due(queue, cfg, now, early)
+            msg = f"already on Instagram: {', '.join(there)}" + (f"; {why}" if why else "")
     if item:
         try:
             if not (cfg["instagram_id"] and token):

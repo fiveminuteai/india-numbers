@@ -2,3 +2,6 @@ media/
 __pycache__/
 .pytest_cache/
 needs-you.md
+
+cloud/site/
+cloud/.wrangler/

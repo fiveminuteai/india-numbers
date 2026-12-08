@@ -35,3 +35,8 @@ for i in sorted(ids):
     print("account", a)
     if a:
         print("limit", get(f"{i}/content_publishing_limit", fields="quota_usage,config"))
+import json  # noqa: E402
+q = json.load(open("queue.json", encoding="utf-8"))
+for i in sorted(ids):
+    for m in get(f"{i}/media", fields="caption,timestamp,permalink", limit="5").get("data", []):
+        print(m["timestamp"], m["permalink"], "caption matches:", [x["slug"] for x in q if x["caption"].strip() == m["caption"].strip()])

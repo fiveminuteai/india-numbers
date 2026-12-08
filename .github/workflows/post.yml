@@ -1,10 +1,11 @@
 name: Post
 
-# GitHub sometimes drops scheduled runs, so there are eight tries; post.py lets only one Reel out a day.
+# The backup: cloud/ (Cloudflare) posts at 19:00 and this steps in if it did not. clock.yml also starts it at 19:40.
+# GitHub sometimes drops scheduled runs, so there are seven tries; post.py lets only one Reel out a day.
 # The laptop also starts this at 20:15 if nothing has gone out.
 on:
   schedule:
-    - cron: "35 13,14,15,16 * * *"    # 19:05, 20:05, 21:05, 22:05 India time
+    - cron: "35 14,15,16 * * *"       # 20:05, 21:05, 22:05 India time
     - cron: "5 14,15,16,17 * * *"     # 19:35, 20:35, 21:35, 22:35
   workflow_dispatch:
     inputs:
