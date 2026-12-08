@@ -1,0 +1,121 @@
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import post as P  # noqa: E402
+
+T = dt.datetime(2026, 12, 12, 19, 5, tzinfo=P.IST)
+
+
+class Fake:
+    """Meta, with each call recorded. recent: what is already on the page; fail: the call that errors."""
+    def __init__(self, recent=(), size=100, fail=None):
+        self.recent, self.bytes, self.fail, self.calls = list(recent), size, fail, []
+
+    def call(self, method, url, params):
+        path = url[len(P.API) + 1:]
+        self.calls.append((method, path, params))
+        if self.fail and self.fail in path:
+            return 400, {"error": {"code": 200, "message": "blocked https://x/?t=" + "S" * 40}}
+        if method == "GET" and path.endswith("/media"):
+            return 200, {"data": self.recent}
+        if path.endswith("media_publish"):
+            return 200, {"id": "M1"}
+        if method == "POST":
+            return 200, {"id": "C1"}
+        return 200, {"status_code": "FINISHED", "permalink": "https://www.instagram.com/reel/x/"}
+
+    def size(self, url):
+        return self.bytes
+
+    def published(self):
+        return sum(p.endswith("media_publish") for _, p, _ in self.calls)
+
+
+@pytest.fixture
+def root(tmp_path):
+    (tmp_path / "config.json").write_text(json.dumps({"live": True, "instagram_id": "1", "media_base": "https://m",
+                                                      "post_after": "19:00", "low_stock": 1}))
+    (tmp_path / "queue.json").write_text(json.dumps(
+        [{"slug": s, "caption": f"cap {s}", "bytes": 100, "status": st}
+         for s, st in [("held", "hold"), ("a", "ready"), ("b", "ready"), ("c", "ready")]]))
+    return tmp_path
+
+
+def go(root, http, now=T, token="TOKEN"):
+    return P.run(root, http, token, now, sleep=lambda s: None)
+
+
+def status(root):
+    return {q["slug"]: q["status"] for q in json.loads((root / "queue.json").read_text(encoding="utf-8"))}
+
+
+def test_one_reel_a_day_in_order_and_a_held_one_is_skipped(root):
+    h = Fake()
+    assert go(root, h)[0] == 0 and status(root) == {"held": "hold", "a": "posted", "b": "ready", "c": "ready"}
+    go(root, h, T + dt.timedelta(minutes=30))
+    assert h.published() == 1                                         # the later tries post nothing
+    go(root, h, T + dt.timedelta(days=5))                              # days missed: one Reel, not a burst
+    assert h.published() == 2 and status(root)["c"] == "ready"
+
+
+def test_it_waits_for_the_time_and_the_day_is_the_india_day(root):
+    h = Fake()
+    go(root, h, T.replace(hour=18, minute=59))
+    assert h.calls == []
+    go(root, h, dt.datetime(2026, 12, 12, 13, 35, tzinfo=dt.timezone.utc))      # 19:05 in India
+    assert h.published() == 1
+
+
+def test_already_on_the_page_is_recorded_not_posted_twice(root):
+    h = Fake(recent=[{"id": "9", "caption": "cap a", "permalink": "https://p"}])
+    go(root, h)
+    assert h.published() == 0 and status(root)["a"] == "posted"
+
+
+def test_if_the_page_cannot_be_read_nothing_is_posted(root):
+    h = Fake(fail="1/media")
+    assert go(root, h)[0] == 1 and h.published() == 0
+
+
+@pytest.mark.parametrize("size", [None, 99])
+def test_a_missing_or_different_video_is_refused(root, size):
+    h = Fake(size=size)
+    code, msg = go(root, h)
+    assert code == 1 and h.published() == 0 and status(root)["a"] == "ready"
+    assert (root / "needs-you.md").exists()
+
+
+def test_a_failure_keeps_the_reel_and_leaks_nothing(root):
+    h = Fake(fail="media_publish")
+    code, msg = go(root, h)
+    assert code == 1 and status(root)["a"] == "ready"
+    text = msg + (root / "needs-you.md").read_text() + (root / "queue.json").read_text()
+    assert "https://x" not in text and "SSSS" not in text and "TOKEN" not in text
+
+
+def test_every_reel_carries_the_ai_label(root):
+    h = Fake()
+    go(root, h)
+    made = [p for m, path, p in h.calls if m == "POST" and path == "1/media"]
+    assert made[0]["is_ai_generated"] == "true"
+
+
+def test_switched_off_or_dry_calls_nothing(root):
+    h = Fake()
+    P.run(root, h, "t", T, dry=True)
+    c = json.loads((root / "config.json").read_text())
+    (root / "config.json").write_text(json.dumps({**c, "live": False}))
+    go(root, h)
+    assert h.calls == [] and status(root)["a"] == "ready"
+
+
+def test_low_stock_asks_for_more(root):
+    c = json.loads((root / "config.json").read_text())
+    (root / "config.json").write_text(json.dumps({**c, "low_stock": 5}))
+    go(root, Fake())
+    assert "Only 2 Reels left" in (root / "needs-you.md").read_text()
