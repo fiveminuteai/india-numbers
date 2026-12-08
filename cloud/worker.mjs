@@ -41,40 +41,70 @@ export async function plan(env, f, now) {
   return item ? { cfg, item } : { cfg, why: "no Reel is ready" };
 }
 
+async function prepare(env, f, ig, item, video_url, sleep) {
+  const { id } = await meta(env, f, "POST", `${ig}/media`, {
+    media_type: "REELS", video_url, caption: item.caption, share_to_feed: "true", thumb_offset: "2500", is_ai_generated: "true" });
+  for (let i = 0; i < 12; i++) {                             // 3 minutes; a Worker may make only 50 calls
+    const s = (await meta(env, f, "GET", id, { fields: "status_code" })).status_code;
+    if (s === "FINISHED") return id;
+    if (s === "ERROR" || s === "EXPIRED") throw new Error(`Instagram could not prepare the video (${s})`);
+    await sleep(15000);
+  }
+  throw new Error("Instagram was still preparing the video after 3 minutes");
+}
+
 export async function run(env, f = fetch, now = Date.now(), sleep = (ms) => new Promise((r) => setTimeout(r, ms))) {
   const { cfg, item, why } = await plan(env, f, now);
   if (!item) return why;
-  const ig = cfg.instagram_id, url = `${env.BASE}/${item.slug}.mp4`;
-  const head = await f(url, { method: "HEAD" }).catch(() => null);
-  const ours = head?.ok && Number(head.headers.get("content-length")) === item.bytes;
-  const { id } = await meta(env, f, "POST", `${ig}/media`, {
-    media_type: "REELS", video_url: ours ? url : `${cfg.media_base}/${item.slug}.mp4`, caption: item.caption,
-    share_to_feed: "true", thumb_offset: "2500", is_ai_generated: "true" });
-  for (let i = 0; ; i++) {
-    const s = (await meta(env, f, "GET", id, { fields: "status_code" })).status_code;
-    if (s === "FINISHED") break;
-    if (s === "ERROR" || s === "EXPIRED") throw new Error(`Instagram could not prepare the video (${s})`);
-    if (i >= 19) throw new Error("Instagram was still preparing the video after 5 minutes");
-    await sleep(15000);
+  const ig = cfg.instagram_id;
+  let id, bad;
+  for (const base of [env.BASE, cfg.media_base]) {           // our copy of the video, else GitHub's
+    try { id = await prepare(env, f, ig, item, `${base}/${item.slug}.mp4`, sleep); break; } catch (e) { bad = e; }
   }
+  if (!id) throw bad;
   if ((await plan(env, f, now)).item?.slug !== item.slug) return "someone else posted it meanwhile";
   await meta(env, f, "POST", `${ig}/media_publish`, { creation_id: id });
   return `posted ${item.slug}`;
 }
 
-let seen = { at: 0, text: "" };
-export default {
-  async scheduled(_c, env, ctx) {
-    console.log(await run(env).catch((e) => { console.error(`FAILED ${e.message}`); throw e; }));
-  },
-  async fetch(req, env) {                       // /status: can it reach Instagram, and what is next? Posts nothing.
-    if (new URL(req.url).pathname !== "/status") return new Response("not found", { status: 404 });
+// The next 19:00 or 19:15 in India after t
+export const next = (t) => {
+  const d0 = Math.floor(t / 86400e3) * 86400e3;
+  return [13.5, 13.75, 37.5].map((h) => d0 + h * 3600e3).find((x) => x > t);
+};
+
+// The timer is an alarm that sets the next one before it works. (The account's 5 free cron triggers are all taken.)
+export class Clock {
+  constructor(state, env) { this.state = state; this.env = env; }
+  async alarm() {
+    const st = this.state.storage;
+    await st.setAlarm(next(Date.now()));
+    let r;
+    try { r = await run(this.env); } catch (e) { r = `FAILED ${safe(e.message)}`; }   // never throw: 19:15 retries, then GitHub
+    console.log(r);
+    await st.put("last", `${new Date().toISOString()} ${r}`);
+  }
+  async fetch() {                               // status: posts nothing; starts the timer if it isn't running
+    const st = this.state.storage;
+    let at = await st.getAlarm();
+    if (!at) await st.setAlarm(at = next(Date.now()));
+    const seen = (await st.get("seen")) || { at: 0 };
     if (Date.now() - seen.at > 300e3) {
-      let text;
-      try { const p = await plan(env, fetch, Date.now()); text = p.item ? `ok, next: ${p.item.slug}` : `ok, ${p.why}`; }
-      catch (e) { text = `problem: ${safe(e.message)}`; }
-      seen = { at: Date.now(), text };
+      seen.at = Date.now();
+      try { const p = await plan(this.env, fetch, Date.now()); seen.text = p.item ? `ok, next: ${p.item.slug}` : `ok, ${p.why}`; }
+      catch (e) { seen.text = `problem: ${safe(e.message)}`; }
+      await st.put("seen", seen);
     }
-    return new Response(seen.text + "\n");
+    return new Response(`${seen.text}
+alarm ${new Date(at).toISOString()}
+last ${(await st.get("last")) || "none yet"}
+`);
+  }
+}
+
+export default {
+  async fetch(req, env) {
+    if (new URL(req.url).pathname !== "/status") return new Response("not found", { status: 404 });
+    return env.CLOCK.get(env.CLOCK.idFromName("clock")).fetch(req);
   },
 };

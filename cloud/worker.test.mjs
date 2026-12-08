@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { run } from "./worker.mjs";
+import { run, next, Clock } from "./worker.mjs";
+
 
 const NOW = Date.parse("2026-12-12T13:30:00Z");            // 19:00 India time
 function world({ page = [], github = true, live = true, assetOk = true, status = "FINISHED", queue, late } = {}) {
@@ -11,10 +12,9 @@ function world({ page = [], github = true, live = true, assetOk = true, status =
   const f = async (url, init = {}) => {
     url = String(url); calls.push([init.method || "GET", url, String(init.body || "")]);
     if (url.startsWith("https://raw.")) { if (!github) throw new Error("down"); return js(files[url.split("/").pop()]); }
-    if (init.method === "HEAD") return new Response(null, { status: assetOk ? 200 : 404, headers: { "content-length": "5" } });
     if (url.includes("/1/media?")) { const n = calls.filter((c) => c[1].includes("/1/media?")).length; return js({ data: late && n > 1 ? late : page }); }
     if (url.endsWith("media_publish")) return js({ id: "M" });
-    if (url.endsWith("/1/media")) return js({ id: "C" });
+    if (url.endsWith("/1/media")) { if (!assetOk && calls.at(-1)[2].includes("cf%2F")) return js({ error: { code: 9004 } }, 400); return js({ id: "C" }); }
     return js({ status_code: status });
   };
   const env = { INSTAGRAM_TOKEN: "SECRET", BASE: "https://cf", ASSETS: { fetch: async (r) => js(files[new URL(r.url).pathname.slice(1)]) } };
@@ -39,4 +39,18 @@ test("ten days away: ten different Reels, GitHub down throughout", async () => {
   for (let d = 0; d < 11; d++) { const now = NOW + d * 86400e3, r = await world({ page, github: false, queue }).go(now);
     out.push(r); page.unshift({ caption: `C${r.match(/\d+/)[0]}`, timestamp: new Date(now).toISOString() }); }
   assert.equal(new Set(out).size, 11);
+});
+
+test("the timer: 19:00, then 19:15, then tomorrow 19:00, India time", () => {
+  const z = (s) => Date.parse(s), n = (s) => new Date(next(z(s))).toISOString();
+  assert.equal(n("2026-12-12T00:00:00Z"), "2026-12-12T13:30:00.000Z");
+  assert.equal(n("2026-12-12T13:30:00Z"), "2026-12-12T13:45:00.000Z");
+  assert.equal(n("2026-12-12T13:45:01Z"), "2026-12-13T13:30:00.000Z");
+});
+test("a failed run never stops the timer", async () => {
+  const m = new Map(); let alarm;
+  const storage = { setAlarm: async (t) => { alarm = t; }, put: async (k, v) => m.set(k, v) };
+  globalThis.fetch = async () => { throw new Error("offline"); };
+  await new Clock({ storage }, { ASSETS: { fetch: async () => { throw new Error("x"); } } }).alarm().catch(() => assert.fail("threw"));
+  assert.ok(alarm > Date.now() && /FAILED/.test(m.get("last")));
 });

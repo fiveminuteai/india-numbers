@@ -8,8 +8,16 @@ preview_urls = false
 directory = "site"
 binding = "ASSETS"
 
+[[durable_objects.bindings]]
+name = "CLOCK"
+class_name = "Clock"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Clock"]
+
 [triggers]
-crons = ["30,45 13 * * *"]
+crons = []
 
 [observability]
 enabled = true
