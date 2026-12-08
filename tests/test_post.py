@@ -157,3 +157,10 @@ def test_a_reel_posted_elsewhere_while_instagram_prepares_ours_is_not_posted_aga
     h.call = call
     assert P.run(root, h, "TOKEN", T, sleep=wait)[0] == 0
     assert h.published() == 0 and status(root)["a"] == "posted"
+
+
+def test_stats_say_unknown_when_views_cannot_be_read():
+    import stats
+    h = Fake(recent=[{"id": "9", "permalink": "p", "like_count": 2, "comments_count": 0}], fail="insights")
+    r = stats.results(h, "1", "T", T)[0]
+    assert r["views"] is None and r["likes"] == 2 and r["as_of"].endswith("+05:30") and h.published() == 0
