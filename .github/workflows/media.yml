@@ -4,7 +4,7 @@ name: Media
 on:
   push:
     branches: [main]
-    paths: [queue.json]
+    paths: [queue.json, "pages/**"]
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir site && touch site/.nojekyll
+          cp -r pages site && touch site/.nojekyll
           for s in $(python3 -c "import json;print(*[q['slug'] for q in json.load(open('queue.json')) if q['status']!='posted'])"); do
             gh release download media -p "$s.mp4" -D site
           done
