@@ -114,6 +114,9 @@ def publish(http, cfg: dict, token: str, item: dict, sleep=time.sleep) -> dict:
         sleep(WAIT_SECONDS)
     else:
         raise PostError("Instagram was still preparing the video after 10 minutes")
+    found = find_posted(http, ig, token, item["caption"])    # Cloudflare may have posted it while we waited
+    if found:
+        return found
     mid = api(http, "POST", f"{ig}/media_publish", "publish", creation_id=cid, access_token=token)["id"]
     try:
         link = api(http, "GET", mid, "link", fields="permalink", access_token=token).get("permalink", "")

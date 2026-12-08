@@ -1,0 +1,14 @@
+name: Alert test
+
+# Sends the same kind of alert a failed post would, with nothing posted: does it reach Pavan's phone?
+on: workflow_dispatch
+permissions:
+  issues: write
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh issue create --title "Test alert, nothing is wrong" --body "This is how a failed post would reach you." --assignee saipavan333

@@ -143,3 +143,17 @@ def test_a_reel_cloudflare_posted_yesterday_is_recorded_and_the_next_goes_out(ro
     h = Fake(recent=[{"id": "9", "caption": "cap a", "permalink": "p", "timestamp": "2026-12-11T13:30:40+0000"}])
     assert go(root, h)[0] == 0 and h.published() == 1
     assert status(root) == {"held": "hold", "a": "posted", "b": "posted", "c": "ready"}
+
+
+def test_a_reel_posted_elsewhere_while_instagram_prepares_ours_is_not_posted_again(root):
+    h = Fake()
+
+    def wait(_):
+        h.recent = [{"id": "9", "caption": "cap a", "permalink": "p"}]
+    real, states = h.call, iter(["IN_PROGRESS", "FINISHED"])
+
+    def call(method, url, params):
+        return (200, {"status_code": next(states)}) if url.endswith("/C1") else real(method, url, params)
+    h.call = call
+    assert P.run(root, h, "TOKEN", T, sleep=wait)[0] == 0
+    assert h.published() == 0 and status(root)["a"] == "posted"

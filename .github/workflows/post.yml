@@ -49,10 +49,22 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Assigned to Pavan so GitHub notifies Pavan's phone and email. Editing an issue notifies nobody, so news is a comment.
           title="India in numbers needs you"
           n=$(gh issue list --state open --json number,title -q ".[] | select(.title==\"$title\") | .number" | head -1)
+          if [ ! -f needs-you.md ] && [ "${{ job.status }}" != "success" ]; then
+            echo "**The backup poster stopped before it finished.** $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions" > needs-you.md
+          fi
           if [ -f needs-you.md ]; then
-            [ -n "$n" ] && gh issue edit "$n" --body-file needs-you.md || gh issue create --title "$title" --body-file needs-you.md
+            if [ -z "$n" ]; then
+              gh issue create --title "$title" --body-file needs-you.md --assignee saipavan333 || gh issue create --title "$title" --body-file needs-you.md
+            else
+              gh issue view "$n" --json body -q .body > old.md
+              if ! diff -qwB old.md needs-you.md > /dev/null; then
+                gh issue edit "$n" --body-file needs-you.md
+                gh issue comment "$n" --body-file needs-you.md
+              fi
+            fi
           elif [ -n "$n" ] && [ "${{ job.status }}" = "success" ] && python3 -c "import json,sys;q=json.load(open('queue.json'));sys.exit(any(x.get('error') and x['status']=='ready' for x in q))"; then
             gh issue close "$n" --comment "Working again."
           fi
