@@ -41,21 +41,21 @@
  {
   "slug": "towns-and-cities",
   "caption": "In 1960, about 18 of every hundred Indians lived in a town or a city. By 2025: 35.7.\n\nMost of India still lives in its villages. Sources and the fine print are at the end.\n\nWhere did your grandparents grow up?\n\n#indiainnumbers #india #data #cities #dataviz",
-  "bytes": 10043420,
+  "bytes": 11229824,
   "data": "4721a1d7-w8e21d78d",
   "status": "ready"
  },
  {
   "slug": "fertility",
   "caption": "In 1960, women in India were having about 5.9 children each. By 2024: 1.96, below the replacement level of about 2.1.\n\nThe full UN series, with no years left out. Sources and the fine print are at the end.\n\nHow many siblings did your grandparents have?\n\n#indiainnumbers #india #data #population #dataviz",
-  "bytes": 22551652,
+  "bytes": 11186319,
   "data": "62915d88-w1d9a878d",
   "status": "ready"
  },
  {
   "slug": "mobile-phones",
   "caption": "In 2000, fewer than one mobile connection for every hundred Indians. By 2024: 79.4.\n\nConnections, not people: one person can hold more than one SIM. Sources and the fine print are at the end.\n\nHow many SIMs do you carry?\n\n#indiainnumbers #india #data #mobile #dataviz",
-  "bytes": 10093584,
+  "bytes": 11153490,
   "data": "b1ed7f57-we405a4a5",
   "status": "ready"
  },
@@ -69,49 +69,49 @@
  {
   "slug": "power-per-person",
   "caption": "In 1990, India used about 271 units of electricity per person in a year. By 2024: about 1,223.\n\nAll uses, shared over everyone, not a home's bill. Sources and the fine print are at the end.\n\nHow many units does your home use?\n\n#indiainnumbers #india #data #electricity #dataviz",
-  "bytes": 9387390,
+  "bytes": 10336953,
   "data": "efdb7eeb-wf0069ba2",
   "status": "ready"
  },
  {
   "slug": "women-at-work",
   "caption": "In 2005, 34.9 of every hundred Indian women were in the workforce. In 2020: 26.0. By 2025: 32.4.\n\nUnpaid work at home isn't counted. Sources and the fine print are at the end.\n\nWho works unpaid in your home?\n\n#indiainnumbers #india #data #women #dataviz",
-  "bytes": 22722659,
+  "bytes": 11241626,
   "data": "9c46303a-w05465e01",
   "status": "ready"
  },
  {
   "slug": "measles",
   "caption": "In 1985, about 1 in every hundred young children in India got a measles shot. By 2024: 97.\n\nThe line climbed, with falls along the way. Sources and the fine print are at the end.\n\nDo you still have your vaccination card?\n\n#indiainnumbers #india #data #health #dataviz",
-  "bytes": 20841598,
+  "bytes": 10228701,
   "data": "793f0bab-w863656a7",
   "status": "ready"
  },
  {
   "slug": "farm-jobs",
   "caption": "In 1991, 63.1 of every hundred working Indians worked in farming. By 2025: 41.6.\n\nThe share fell for years, then rose in 2020. Sources and the fine print are at the end.\n\nDid your grandparents farm?\n\n#indiainnumbers #india #data #farming #dataviz",
-  "bytes": 10510504,
+  "bytes": 11639162,
   "data": "1fbd51a5-we360cb32",
   "status": "ready"
  },
  {
   "slug": "gdp-per-person",
   "caption": "India's GDP per person, with inflation taken out: about 313 dollars in 1960, about 2,523 in 2025.\n\nAn average, not a salary. Sources and the fine print are at the end.\n\nDoes your life feel that much richer?\n\n#indiainnumbers #india #data #economy #dataviz",
-  "bytes": 24246719,
+  "bytes": 11813944,
   "data": "be978548-w07578325",
   "status": "ready"
  },
  {
   "slug": "children",
   "caption": "In 1960, 40.6 of every hundred Indians were children under 15. By 2025: 24.2.\n\nA share of the population, not a count. Sources and the fine print are at the end.\n\nHow many cousins did you grow up with?\n\n#indiainnumbers #india #data #children #dataviz",
-  "bytes": 22029410,
+  "bytes": 9794815,
   "data": "9cae0c13-w64980f2e",
   "status": "ready"
  },
  {
   "slug": "prices",
   "caption": "A basket of everyday shopping that cost 100 rupees in 2012 cost about 198 rupees by December 2025.\n\nAll the months of the official series measured against 2012 prices, from MoSPI. Sources and the fine print are at the end.\n\nWhat costs more in your house now?\n\n#indiainnumbers #india #data #inflation #dataviz",
-  "bytes": 19035115,
+  "bytes": 9405366,
   "data": "20ed83c6-06844bb3-w21cb7759",
   "status": "ready"
  }
