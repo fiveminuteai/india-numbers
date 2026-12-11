@@ -129,9 +129,10 @@
  },
  {
   "slug": "prices",
-  "caption": "A basket of everyday shopping that cost 100 rupees in 2012 cost about 198 rupees by December 2025.\n\nAll the months of the official series measured against 2012 prices, from MoSPI. Sources and the fine print are at the end.\n\nWhat costs more in your house now?\n\n#indiainnumbers #india #data #inflation #dataviz",
-  "bytes": 9405366,
-  "data": "20ed83c6-06844bb3-w21cb7759",
-  "status": "ready"
+  "caption": "How much have Indian prices risen since 2012?\n\nA basket of everyday shopping that cost 100 rupees in 2012 cost about 198 rupees by December 2025.\n\nAll the months of the official series measured against 2012 prices, from MoSPI. Sources and the fine print are at the end.\n\nWhat costs more in your house now?\n\n#indiainnumbers #india #data #inflation #dataviz",
+  "bytes": 9828073,
+  "data": "20ed83c6-06844bb3-w06b846ef",
+  "status": "ready",
+  "cover": 248452
  }
 ]
