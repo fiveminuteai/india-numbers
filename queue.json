@@ -78,10 +78,11 @@
  },
  {
   "slug": "power-per-person",
-  "caption": "In 1990, India used about 271 units of electricity per person in a year. By 2024: about 1,223.\n\nAll uses, shared over everyone, not a home's bill. Sources and the fine print are at the end.\n\nHow many units does your home use?\n\n#indiainnumbers #india #data #electricity #dataviz",
-  "bytes": 10336953,
-  "data": "efdb7eeb-wf0069ba2",
-  "status": "ready"
+  "caption": "How much electricity did each Indian use in 1990?\n\nIn 1990, India used about 271 units of electricity per person in a year. By 2024: about 1,223.\n\nAll uses, shared over everyone, not a home's bill. Sources and the fine print are at the end.\n\nHow many units does your home use?\n\n#indiainnumbers #india #data #electricity #dataviz",
+  "bytes": 10390796,
+  "data": "efdb7eeb-wef15c3ee",
+  "status": "ready",
+  "cover": 238303
  },
  {
   "slug": "women-at-work",
