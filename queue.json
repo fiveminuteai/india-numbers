@@ -98,10 +98,11 @@
  },
  {
   "slug": "measles",
-  "caption": "In 1985, about 1 in every hundred young children in India got a measles shot. By 2024: 97.\n\nThe line climbed, with falls along the way. Sources and the fine print are at the end.\n\nDo you still have your vaccination card?\n\n#indiainnumbers #india #data #health #dataviz",
-  "bytes": 10228701,
-  "data": "793f0bab-w863656a7",
-  "status": "ready"
+  "caption": "How many Indian toddlers got measles shots in 1985?\n\nIn 1985, about 1 in every hundred young children in India got a measles shot. By 2024: 97.\n\nThe line climbed, with falls along the way. Sources and the fine print are at the end.\n\nDo you still have your vaccination card?\n\n#indiainnumbers #india #data #health #dataviz",
+  "bytes": 9948567,
+  "data": "793f0bab-wf39d723c",
+  "status": "ready",
+  "cover": 240217
  },
  {
   "slug": "farm-jobs",
