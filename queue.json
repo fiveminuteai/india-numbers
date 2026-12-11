@@ -106,10 +106,11 @@
  },
  {
   "slug": "farm-jobs",
-  "caption": "In 1991, 63.1 of every hundred working Indians worked in farming. By 2025: 41.6.\n\nThe share fell for years, then rose in 2020. Sources and the fine print are at the end.\n\nDid your grandparents farm?\n\n#indiainnumbers #india #data #farming #dataviz",
-  "bytes": 11639162,
-  "data": "1fbd51a5-we360cb32",
-  "status": "ready"
+  "caption": "How many Indian workers were farmers in 1991?\n\nIn 1991, 63.1 of every hundred working Indians worked in farming. By 2025: 41.6.\n\nThe share fell for years, then rose in 2020. Sources and the fine print are at the end.\n\nDid your grandparents farm?\n\n#indiainnumbers #india #data #farming #dataviz",
+  "bytes": 10177973,
+  "data": "1fbd51a5-w8e603348",
+  "status": "ready",
+  "cover": 240440
  },
  {
   "slug": "gdp-per-person",
