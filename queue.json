@@ -113,10 +113,11 @@
  },
  {
   "slug": "gdp-per-person",
-  "caption": "India's GDP per person, with inflation taken out: about 313 dollars in 1960, about 2,523 in 2025.\n\nAn average, not a salary. Sources and the fine print are at the end.\n\nDoes your life feel that much richer?\n\n#indiainnumbers #india #data #economy #dataviz",
-  "bytes": 11813944,
-  "data": "be978548-w07578325",
-  "status": "ready"
+  "caption": "How much richer are Indians than in 1960?\n\nIndia's GDP per person, with inflation taken out: about 313 dollars in 1960, about 2,523 in 2025.\n\nAn average, not a salary. Sources and the fine print are at the end.\n\nDoes your life feel that much richer?\n\n#indiainnumbers #india #data #economy #dataviz",
+  "bytes": 10203771,
+  "data": "be978548-w97f0670b",
+  "status": "ready",
+  "cover": 242278
  },
  {
   "slug": "children",
