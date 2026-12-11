@@ -164,3 +164,43 @@ def test_stats_say_unknown_when_views_cannot_be_read():
     h = Fake(recent=[{"id": "9", "permalink": "p", "like_count": 2, "comments_count": 0}], fail="insights")
     r = stats.results(h, "1", "T", T)[0]
     assert r["views"] is None and r["likes"] == 2 and r["as_of"].endswith("+05:30") and h.published() == 0
+
+
+def _with_cover(root):
+    q = json.loads((root / "queue.json").read_text(encoding="utf-8"))
+    for r in q:
+        r["cover"] = 50
+    (root / "queue.json").write_text(json.dumps(q))
+
+
+def test_a_reel_with_a_cover_sends_it_and_no_frame(root):
+    # Pavan, 10 Dec 2026: "every reel should have interesting thumbnail"
+    _with_cover(root)
+    h = Fake()
+    go(root, h)
+    made = [p for m, path, p in h.calls if m == "POST" and path == "1/media"]
+    assert made[0]["cover_url"] == "https://m/a.jpg" and "thumb_offset" not in made[0]
+
+
+def test_a_cover_instagram_refuses_still_posts_with_a_frame(root):
+    _with_cover(root)
+
+    class Refuses(Fake):
+        def call(self, method, url, params):
+            if method == "GET" and url.endswith("/C1"):
+                return 200, {"status_code": "ERROR"}
+            if method == "POST" and "cover_url" not in params and url.endswith("1/media"):
+                self.calls.append((method, url[len(P.API) + 1:], params))
+                return 200, {"id": "C2"}
+            return super().call(method, url, params)
+    h = Refuses()
+    go(root, h)
+    made = [p for m, path, p in h.calls if m == "POST" and path == "1/media"]
+    assert "cover_url" in made[0] and made[1]["thumb_offset"] and h.published() == 1
+
+
+def test_a_reel_without_a_cover_keeps_the_frame(root):
+    h = Fake()
+    go(root, h)
+    made = [p for m, path, p in h.calls if m == "POST" and path == "1/media"]
+    assert "cover_url" not in made[0] and made[0]["thumb_offset"]

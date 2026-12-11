@@ -41,9 +41,10 @@ export async function plan(env, f, now) {
   return item ? { cfg, item } : { cfg, why: "no Reel is ready" };
 }
 
-async function prepare(env, f, ig, item, video_url, sleep) {
+async function prepare(env, f, ig, item, video_url, sleep, cover_url) {
+  const pic = cover_url ? { cover_url } : { thumb_offset: "2500" };   // our cover, else a frame 2.5 s in
   const { id } = await meta(env, f, "POST", `${ig}/media`, {
-    media_type: "REELS", video_url, caption: item.caption, share_to_feed: "true", thumb_offset: "2500", is_ai_generated: "true" });
+    media_type: "REELS", video_url, caption: item.caption, share_to_feed: "true", ...pic, is_ai_generated: "true" });
   for (let i = 0; i < 12; i++) {                             // 3 minutes; a Worker may make only 50 calls
     const s = (await meta(env, f, "GET", id, { fields: "status_code" })).status_code;
     if (s === "FINISHED") return id;
@@ -58,8 +59,11 @@ export async function run(env, f = fetch, now = Date.now(), sleep = (ms) => new 
   if (!item) return why;
   const ig = cfg.instagram_id;
   let id, bad;
-  for (const base of [env.BASE, cfg.media_base]) {           // our copy of the video, else GitHub's
-    try { id = await prepare(env, f, ig, item, `${base}/${item.slug}.mp4`, sleep); break; } catch (e) { bad = e; }
+  // our copy of the video, else GitHub's; with the Reel's cover, and last of all without it
+  const tries = [env.BASE, cfg.media_base].map((b) => [b, item.cover ? `${b}/${item.slug}.jpg` : undefined]);
+  if (item.cover) tries.push([cfg.media_base, undefined]);
+  for (const [base, cover] of tries) {
+    try { id = await prepare(env, f, ig, item, `${base}/${item.slug}.mp4`, sleep, cover); break; } catch (e) { bad = e; }
   }
   if (!id) throw bad;
   if ((await plan(env, f, now)).item?.slug !== item.slug) return "someone else posted it meanwhile";

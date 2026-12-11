@@ -4,7 +4,7 @@ import { run, next, Clock } from "./worker.mjs";
 
 
 const NOW = Date.parse("2026-12-12T13:30:00Z");            // 19:00 India time
-function world({ page = [], github = true, live = true, assetOk = true, status = "FINISHED", queue, late } = {}) {
+function world({ page = [], github = true, live = true, assetOk = true, status = "FINISHED", queue, late, coverOk = true } = {}) {
   const calls = [];
   const files = { "config.json": { live, instagram_id: "1", media_base: "https://gh" },
     "queue.json": queue || [{ slug: "h", caption: "H", bytes: 5, status: "hold" }, { slug: "a", caption: "A", bytes: 5, status: "ready" }, { slug: "b", caption: "B", bytes: 5, status: "ready" }] };
@@ -14,7 +14,8 @@ function world({ page = [], github = true, live = true, assetOk = true, status =
     if (url.startsWith("https://raw.")) { if (!github) throw new Error("down"); return js(files[url.split("/").pop()]); }
     if (url.includes("/1/media?")) { const n = calls.filter((c) => c[1].includes("/1/media?")).length; return js({ data: late && n > 1 ? late : page }); }
     if (url.endsWith("media_publish")) return js({ id: "M" });
-    if (url.endsWith("/1/media")) { if (!assetOk && calls.at(-1)[2].includes("cf%2F")) return js({ error: { code: 9004 } }, 400); return js({ id: "C" }); }
+    if (url.endsWith("/1/media")) { if (!coverOk && calls.at(-1)[2].includes("cover_url")) return js({ error: { code: 9004 } }, 400);
+      if (!assetOk && calls.at(-1)[2].includes("cf%2F")) return js({ error: { code: 9004 } }, 400); return js({ id: "C" }); }
     return js({ status_code: status });
   };
   const env = { INSTAGRAM_TOKEN: "SECRET", BASE: "https://cf", ASSETS: { fetch: async (r) => js(files[new URL(r.url).pathname.slice(1)]) } };
@@ -53,4 +54,21 @@ test("a failed run never stops the timer", async () => {
   globalThis.fetch = async () => { throw new Error("offline"); };
   await new Clock({ storage }, { ASSETS: { fetch: async () => { throw new Error("x"); } } }).alarm().catch(() => assert.fail("threw"));
   assert.ok(alarm > Date.now() && /FAILED/.test(m.get("last")));
+});
+
+// Pavan, 10 Dec 2026: "every reel should have interesting thumbnail"
+const covered = [{ slug: "a", caption: "A", bytes: 5, cover: 3, status: "ready" }];
+test("a Reel with a cover sends our cover, not a frame", async () => {
+  const w = world({ queue: covered }); assert.equal(await w.go(), "posted a");
+  const c = w.calls.find((c) => c[0] === "POST" && c[1].endsWith("/1/media"))[2];
+  assert.match(c, /cover_url=https%3A%2F%2Fcf%2Fa\.jpg/); assert.doesNotMatch(c, /thumb_offset/);
+});
+test("a cover Instagram can't fetch anywhere: still posts, with a frame", async () => {
+  const w = world({ queue: covered, coverOk: false }); assert.equal(await w.go(), "posted a");
+  const made = w.calls.filter((c) => c[0] === "POST" && c[1].endsWith("/1/media")).map((c) => c[2]);
+  assert.equal(made.length, 3); assert.match(made[2], /thumb_offset=2500/); assert.equal(w.pub(), 1);
+});
+test("no cover: a frame, as before", async () => {
+  const w = world(); await w.go();
+  assert.match(w.calls.find((c) => c[0] === "POST" && c[1].endsWith("/1/media"))[2], /thumb_offset=2500/);
 });

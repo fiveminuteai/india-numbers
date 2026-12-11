@@ -30,6 +30,7 @@ jobs:
           cp -r pages site && touch site/.nojekyll
           for s in $(python3 -c "import json;print(*[q['slug'] for q in json.load(open('queue.json')) if q['status']!='posted'])"); do
             gh release download media -p "$s.mp4" -D site
+            gh release download media -p "$s.jpg" -D site || true   # the cover, when the Reel has one
           done
       - uses: actions/upload-pages-artifact@v3
         with:

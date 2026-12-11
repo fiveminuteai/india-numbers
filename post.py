@@ -90,6 +90,20 @@ def reconcile(http, ig: str, token: str, queue: list[dict]) -> list[str]:
     return found
 
 
+def prepare(http, ig: str, token: str, url: str, item: dict, pic: dict, sleep) -> str:
+    """Ask Instagram to make the Reel and wait until it is ready; the container id."""
+    cid = api(http, "POST", f"{ig}/media", "reel", media_type="REELS", video_url=url, caption=item["caption"],
+              share_to_feed="true", is_ai_generated="true", access_token=token, **pic)["id"]
+    for _ in range(WAIT_TRIES):
+        st = api(http, "GET", cid, "status", fields="status_code", access_token=token).get("status_code")
+        if st == "FINISHED":
+            return cid
+        if st in ("ERROR", "EXPIRED"):
+            raise PostError(f"Instagram could not prepare the video ({st})")
+        sleep(WAIT_SECONDS)
+    raise PostError("Instagram was still preparing the video after 10 minutes")
+
+
 def publish(http, cfg: dict, token: str, item: dict, sleep=time.sleep) -> dict:
     ig, url = cfg["instagram_id"], f"{cfg['media_base'].rstrip('/')}/{item['slug']}.mp4"
     found = find_posted(http, ig, token, item["caption"])    # always first: a lost record must not post twice
@@ -103,17 +117,16 @@ def publish(http, cfg: dict, token: str, item: dict, sleep=time.sleep) -> dict:
         raise PostError("the video is not on the media site yet")
     if size != item["bytes"]:
         raise PostError(f"the video on the media site is not the checked file ({size} bytes, expected {item['bytes']})")
-    cid = api(http, "POST", f"{ig}/media", "reel", media_type="REELS", video_url=url, caption=item["caption"],
-              share_to_feed="true", thumb_offset=str(COVER_MS), is_ai_generated="true", access_token=token)["id"]
-    for _ in range(WAIT_TRIES):
-        st = api(http, "GET", cid, "status", fields="status_code", access_token=token).get("status_code")
-        if st == "FINISHED":
+    pics = [{"thumb_offset": str(COVER_MS)}]                  # a frame of the video ...
+    if item.get("cover"):                                    # ... after the Reel's own cover, if Instagram takes it
+        pics.insert(0, {"cover_url": url[:-4] + ".jpg"})
+    for i, pic in enumerate(pics):
+        try:
+            cid = prepare(http, ig, token, url, item, pic, sleep)
             break
-        if st in ("ERROR", "EXPIRED"):
-            raise PostError(f"Instagram could not prepare the video ({st})")
-        sleep(WAIT_SECONDS)
-    else:
-        raise PostError("Instagram was still preparing the video after 10 minutes")
+        except PostError:
+            if i == len(pics) - 1:
+                raise
     found = find_posted(http, ig, token, item["caption"])    # Cloudflare may have posted it while we waited
     if found:
         return found
