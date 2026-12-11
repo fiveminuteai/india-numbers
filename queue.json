@@ -46,10 +46,11 @@
  },
  {
   "slug": "towns-and-cities",
-  "caption": "In 1960, about 18 of every hundred Indians lived in a town or a city. By 2025: 35.7.\n\nMost of India still lives in its villages. Sources and the fine print are at the end.\n\nWhere did your grandparents grow up?\n\n#indiainnumbers #india #data #cities #dataviz",
-  "bytes": 11229824,
-  "data": "4721a1d7-w8e21d78d",
-  "status": "ready"
+  "caption": "Do most Indians live in towns yet?\n\nIn 1960, about 18 of every hundred Indians lived in a town or a city. By 2025: 35.7.\n\nMost of India still lives in its villages. Sources and the fine print are at the end.\n\nWhere did your grandparents grow up?\n\n#indiainnumbers #india #data #cities #dataviz",
+  "bytes": 9828844,
+  "data": "4721a1d7-w304501ea",
+  "status": "ready",
+  "cover": 236044
  },
  {
   "slug": "fertility",
