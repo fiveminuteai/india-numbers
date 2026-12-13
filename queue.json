@@ -48,201 +48,226 @@
  {
   "slug": "towns-and-cities",
   "caption": "Do most Indians live in towns yet?\n\nIn 1960, about 18 of every hundred Indians lived in a town or a city. By 2025: 35.7.\n\nMost of India still lives in its villages. Sources and the fine print are at the end.\n\nWhere did your grandparents grow up?\n\n#indiainnumbers #india #data #cities #dataviz",
-  "bytes": 9828844,
+  "bytes": 8915403,
   "data": "4721a1d7-w304501ea",
   "status": "ready",
-  "cover": 236044
+  "cover": 236044,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "fertility",
   "caption": "How many children did Indian women have in 1960?\n\nIn 1960, women in India were having about 5.9 children each. By 2024: 1.96, below the replacement level of about 2.1.\n\nThe full UN series, with no years left out. Sources and the fine print are at the end.\n\nHow many siblings did your grandparents have?\n\n#indiainnumbers #india #data #population #dataviz",
-  "bytes": 10325219,
+  "bytes": 9376382,
   "data": "62915d88-w02b9a410",
   "status": "ready",
-  "cover": 233127
+  "cover": 233127,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "mobile-phones",
   "caption": "Are Indians giving up their phones?\n\nIn 2000, fewer than one mobile connection for every hundred Indians. By 2024: 79.4.\n\nConnections, not people: one person can hold more than one SIM. Sources and the fine print are at the end.\n\nHow many SIMs do you carry?\n\n#indiainnumbers #india #data #mobile #dataviz",
-  "bytes": 9944214,
+  "bytes": 9034032,
   "data": "b1ed7f57-wb7fd0bdc",
   "status": "ready",
-  "cover": 235432
+  "cover": 235432,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "teen-births",
   "caption": "Were India's teen births above the world's in 1960?\n\nIn 1960, about 155 of every thousand Indian women aged 15 to 19 gave birth that year; the world average was 92. By 2024: India 13, the world 38.\n\nSame measure, same years, every country. Sources and the fine print are at the end.\n\nWhat do you think helped most: school, health care or later marriage?\n\n#indiainnumbers #india #data #family #dataviz",
-  "bytes": 9599068,
+  "bytes": 8772769,
   "data": "7e715e44-w9e5e24a7",
   "status": "ready",
-  "cover": 253037
+  "cover": 253037,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "power-per-person",
   "caption": "How much electricity did each Indian use in 1990?\n\nIn 1990, India used about 271 units of electricity per person in a year. By 2024: about 1,223.\n\nAll uses, shared over everyone, not a home's bill. Sources and the fine print are at the end.\n\nHow many units does your home use?\n\n#indiainnumbers #india #data #electricity #dataviz",
-  "bytes": 10390796,
+  "bytes": 9476858,
   "data": "efdb7eeb-wef15c3ee",
   "status": "ready",
-  "cover": 238303
+  "cover": 238303,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "women-at-work",
   "caption": "How many Indian women were in the workforce in 2005?\n\nIn 2005, 34.9 of every hundred Indian women were in the workforce. In 2020: 26.0. By 2025: 32.4.\n\nUnpaid work at home isn't counted. Sources and the fine print are at the end.\n\nWho works unpaid in your home?\n\n#indiainnumbers #india #data #women #dataviz",
-  "bytes": 9850014,
+  "bytes": 8954704,
   "data": "9c46303a-w3e386394",
   "status": "ready",
-  "cover": 251342
+  "cover": 251342,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "measles",
   "caption": "How many Indian toddlers got measles shots in 1985?\n\nIn 1985, about 1 in every hundred young children in India got a measles shot. By 2024: 97.\n\nThe line climbed, with falls along the way. Sources and the fine print are at the end.\n\nDo you still have your vaccination card?\n\n#indiainnumbers #india #data #health #dataviz",
-  "bytes": 9948567,
+  "bytes": 9033550,
   "data": "793f0bab-wf39d723c",
   "status": "ready",
-  "cover": 240217
+  "cover": 240217,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "farm-jobs",
   "caption": "How many Indian workers were farmers in 1991?\n\nIn 1991, 63.1 of every hundred working Indians worked in farming. By 2025: 41.6.\n\nThe share fell for years, then rose in 2020. Sources and the fine print are at the end.\n\nDid your grandparents farm?\n\n#indiainnumbers #india #data #farming #dataviz",
-  "bytes": 10177973,
+  "bytes": 9268003,
   "data": "1fbd51a5-w8e603348",
   "status": "ready",
-  "cover": 240440
+  "cover": 240440,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "gdp-per-person",
   "caption": "How much richer are Indians than in 1960?\n\nIndia's GDP per person, with inflation taken out: about 313 dollars in 1960, about 2,523 in 2025.\n\nAn average, not a salary. Sources and the fine print are at the end.\n\nDoes your life feel that much richer?\n\n#indiainnumbers #india #data #economy #dataviz",
-  "bytes": 10203771,
+  "bytes": 9302486,
   "data": "be978548-w97f0670b",
   "status": "ready",
-  "cover": 242278
+  "cover": 242278,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "children",
   "caption": "What share of Indians were children in 1960?\n\nIn 1960, 40.6 of every hundred Indians were children under 15. By 2025: 24.2.\n\nA share of the population, not a count. Sources and the fine print are at the end.\n\nHow many cousins did you grow up with?\n\n#indiainnumbers #india #data #children #dataviz",
-  "bytes": 8842884,
+  "bytes": 8055743,
   "data": "9cae0c13-w575376c9",
   "status": "ready",
-  "cover": 235148
+  "cover": 235148,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "prices",
   "caption": "How much have Indian prices risen since 2012?\n\nA basket of everyday shopping that cost 100 rupees in 2012 cost about 198 rupees by December 2025.\n\nAll the months of the official series measured against 2012 prices, from MoSPI. Sources and the fine print are at the end.\n\nWhat costs more in your house now?\n\n#indiainnumbers #india #data #inflation #dataviz",
-  "bytes": 9828073,
+  "bytes": 8918547,
   "data": "20ed83c6-06844bb3-w06b846ef",
   "status": "ready",
-  "cover": 248452
+  "cover": 248452,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "women-outlive-men",
   "caption": "Do Indian women live longer than men?\n\nIn 1960, a baby girl in India could expect 44.9 years and a boy 46.3. In 2024: 73.9 and 70.7.\n\nSources and the fine print are at the end.\n\nWho is the oldest woman in your family?\n\n#indiainnumbers #india #data #women #dataviz",
-  "bytes": 10325419,
+  "bytes": 9395556,
   "data": "461c8407-1ea0d75f-w4ecf756d",
   "status": "ready",
-  "cover": 229567
+  "cover": 229567,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "bank-accounts",
   "caption": "How many Indian adults had a bank account in 2011?\n\nIn 2011, 35 of every hundred Indian adults had an account. In 2024: 89.\n\nSources and the fine print are at the end.\n\nWho helped you open your first account?\n\n#indiainnumbers #india #data #banking #dataviz",
-  "bytes": 8979867,
+  "bytes": 8146708,
   "data": "ef4c4174-wdb08d723",
   "status": "ready",
-  "cover": 237217
+  "cover": 237217,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "forest",
   "caption": "Does India have more forest now than in 1990?\n\nForest covered 21.5 percent of India's land in 1990 and 24.4 percent in 2024. Planted forest counts too.\n\nSources and the fine print are at the end.\n\nAre there more trees near your home now, or fewer?\n\n#indiainnumbers #india #data #forest #dataviz",
-  "bytes": 9955484,
+  "bytes": 9073072,
   "data": "5a2cff5a-w9e983f20",
   "status": "ready",
-  "cover": 240017
+  "cover": 240017,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "crowded",
   "caption": "How crowded was India in 1961?\n\nIndia had 150 people for each square kilometre of land in 1961, and 488 in 2024.\n\nSources and the fine print are at the end.\n\nHow crowded is it where you live?\n\n#indiainnumbers #india #data #population #dataviz",
-  "bytes": 9906166,
+  "bytes": 9023801,
   "data": "acb4f4f9-w90090aea",
   "status": "ready",
-  "cover": 244749
+  "cover": 244749,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "getting-older",
   "caption": "How many Indians were 65-plus in 1960?\n\nIn 1960, 3.3 of every hundred Indians were aged 65 or above. In 2025: 7.4.\n\nSources and the fine print are at the end.\n\nWho looks after the elders in your family?\n\n#indiainnumbers #india #data #family #dataviz",
-  "bytes": 10353151,
+  "bytes": 9463182,
   "data": "8421a0e3-w391ab979",
   "status": "ready",
-  "cover": 241061
+  "cover": 241061,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "toilets",
   "caption": "How many Indians had a basic toilet in 2000?\n\nIn 2000, 15 of every hundred Indians had a basic toilet at home. In 2024: 83.\n\nSources and the fine print are at the end.\n\nWhen did your family home get one?\n\n#indiainnumbers #india #data #sanitation #dataviz",
-  "bytes": 9668770,
+  "bytes": 8715882,
   "data": "ca3ae5b9-w41cf670b",
   "status": "ready",
-  "cover": 236899
+  "cover": 236899,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "self-employed",
   "caption": "How many working Indians are their own boss?\n\nIn 1991, 87 of every hundred working Indians were self-employed. In 2025: 75.\n\nSources and the fine print are at the end.\n\nWould you rather have a salary or your own business?\n\n#indiainnumbers #india #data #jobs #dataviz",
-  "bytes": 9640639,
+  "bytes": 8762248,
   "data": "561e1438-w408b1c0d",
   "status": "ready",
-  "cover": 246609
+  "cover": 246609,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "water-per-person",
   "caption": "How much of India's fresh water is your share?\n\nIndia's renewable fresh water per person: 3,238 cubic metres in 1961, 1,014 in 2022.\n\nSources and the fine print are at the end.\n\nDoes your home run short of water?\n\n#indiainnumbers #india #data #water #dataviz",
-  "bytes": 8774918,
+  "bytes": 8009424,
   "data": "69ea311d-wb0775ccf",
   "status": "ready",
-  "cover": 237937
+  "cover": 237937,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "health-bills",
   "caption": "How much of India's health bill do families pay themselves?\n\nOut of every hundred rupees India spent on health, families paid 72 from their own pockets in 2000, and 44 in 2023.\n\nSources and the fine print are at the end.\n\nWhat costs you more: the doctor or the medicine?\n\n#indiainnumbers #india #data #health #dataviz",
-  "bytes": 8921693,
+  "bytes": 8156202,
   "data": "9f20c4c6-wa005ea05",
   "status": "ready",
-  "cover": 246864
+  "cover": 246864,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "growth",
   "caption": "How fast did India's economy grow in July to September 2026?\n\nIn the quarter from July to September 2026, India's economy grew 7.9 percent on a year earlier, after inflation. A year before, it was 8.1 percent (July to September 2025).\n\nNSO's first estimate for the quarter. Sources and the fine print are at the end.\n\nDoes it feel faster or slower where you live?\n\n#indiainnumbers #india #data #economy #dataviz",
-  "bytes": 11331487,
+  "bytes": 10313873,
   "data": "453d5365-2fb1e63f-wf2331659",
   "status": "ready",
-  "cover": 263984
+  "cover": 263984,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "patents",
   "caption": "How many patents did Indians ask for in 1980?\n\nPeople in India filed 1,207 patent applications in 1980, and 63,217 in 2024.\n\nSources and the fine print are at the end.\n\nWhat would you invent?\n\n#indiainnumbers #india #data #inventions #dataviz",
-  "bytes": 10487136,
+  "bytes": 9555455,
   "data": "34b71fec-wcb3a5545",
   "status": "ready",
-  "cover": 238975
+  "cover": 238975,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "factory-share",
   "caption": "How much of India's economy do factories make?\n\nManufacturing's share of India's economy: 14.8 percent in 1960, 17.9 in 1995, 13.5 in 2025.\n\nSources and the fine print are at the end.\n\nWhat did you last buy that was made in India?\n\n#indiainnumbers #india #data #economy #dataviz",
-  "bytes": 9511396,
+  "bytes": 8626795,
   "data": "16996cf9-wc131a5ba",
   "status": "ready",
-  "cover": 254844
+  "cover": 254844,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "under-five",
   "caption": "Is India's child death rate below the world's now?\n\nIn 1990, about 127 of every thousand children born in India died before age five; the world average was 93.5. By 2024: India 26.6, the world 37.4.\n\nSame measure, same years, every country. Sources and the fine print are at the end.\n\nWho in your life keeps children healthy? Send this to them.\n\n#indiainnumbers #india #data #health #dataviz",
-  "bytes": 9168003,
+  "bytes": 8311829,
   "data": "4b8b214b-w13c3157b",
   "status": "ready",
-  "cover": 237071
+  "cover": 237071,
+  "card": "hundred-roots 13 Dec"
  },
  {
   "slug": "college",
   "caption": "How many young Indians went to college in 1971?\n\nCollege students for every hundred people of college age in India: 5 in 1971, 34 in 2025.\n\nSources and the fine print are at the end.\n\nWho went to college first in your family?\n\n#indiainnumbers #india #data #education #dataviz",
-  "bytes": 10353141,
+  "bytes": 9443488,
   "data": "13d671f1-wa5b1298d",
   "status": "ready",
-  "cover": 237927
+  "cover": 237927,
+  "card": "hundred-roots 13 Dec"
  }
 ]
