@@ -1,44 +1,79 @@
 [
  {
-  "url": "https://www.instagram.com/reel/Dg7kI4aOb-t/",
-  "as_of": "2026-12-15T14:17:34+05:30",
-  "views": 23,
+  "url": "https://www.instagram.com/reel/Dg-I6MAO6B9/",
+  "as_of": "2026-12-16T02:18:14+05:30",
+  "views": 40,
   "likes": 0,
-  "comments": 0
+  "comments": 0,
+  "avg_watch_ms": 6247,
+  "reach": 37,
+  "shares": 0,
+  "saves": 0
+ },
+ {
+  "url": "https://www.instagram.com/reel/Dg7kI4aOb-t/",
+  "as_of": "2026-12-16T02:18:14+05:30",
+  "views": 34,
+  "likes": 0,
+  "comments": 0,
+  "avg_watch_ms": 7761,
+  "reach": 31,
+  "shares": 0,
+  "saves": 0
  },
  {
   "url": "https://www.instagram.com/reel/Dg4_UtpzjyW/",
-  "as_of": "2026-12-15T14:17:34+05:30",
+  "as_of": "2026-12-16T02:18:14+05:30",
   "views": 117,
   "likes": 1,
-  "comments": 0
+  "comments": 0,
+  "avg_watch_ms": 8199,
+  "reach": 103,
+  "shares": 0,
+  "saves": 0
  },
  {
   "url": "https://www.instagram.com/reel/Dg2ah78O6yL/",
-  "as_of": "2026-12-15T14:17:34+05:30",
+  "as_of": "2026-12-16T02:18:14+05:30",
   "views": 134,
   "likes": 1,
-  "comments": 0
+  "comments": 0,
+  "avg_watch_ms": 6529,
+  "reach": 115,
+  "shares": 0,
+  "saves": 0
  },
  {
   "url": "https://www.instagram.com/reel/Dgz1vb0g16y/",
-  "as_of": "2026-12-15T14:17:34+05:30",
+  "as_of": "2026-12-16T02:18:14+05:30",
   "views": 175,
   "likes": 3,
-  "comments": 0
+  "comments": 0,
+  "avg_watch_ms": 12948,
+  "reach": 156,
+  "shares": 0,
+  "saves": 0
  },
  {
   "url": "https://www.instagram.com/reel/DgxQ7_GTRh3/",
-  "as_of": "2026-12-15T14:17:34+05:30",
+  "as_of": "2026-12-16T02:18:14+05:30",
   "views": 114,
   "likes": 0,
-  "comments": 0
+  "comments": 0,
+  "avg_watch_ms": 7436,
+  "reach": 102,
+  "shares": 0,
+  "saves": 0
  },
  {
   "url": "https://www.instagram.com/reel/Dgs2HthSV3x/",
-  "as_of": "2026-12-15T14:17:34+05:30",
+  "as_of": "2026-12-16T02:18:14+05:30",
   "views": 376,
   "likes": 0,
-  "comments": 0
+  "comments": 0,
+  "avg_watch_ms": 10484,
+  "reach": 350,
+  "shares": 0,
+  "saves": 3
  }
 ]
