@@ -204,3 +204,41 @@ def test_a_reel_without_a_cover_keeps_the_frame(root):
     go(root, h)
     made = [p for m, path, p in h.calls if m == "POST" and path == "1/media"]
     assert "cover_url" not in made[0] and made[0]["thumb_offset"]
+
+
+def test_stats_add_watch_time_and_stay_unknown_when_refused():
+    import stats
+
+    class H:
+        def __init__(self, ok):
+            self.ok = ok
+
+        def call(self, method, url, params):
+            assert method == "GET"
+            if url.endswith("/media"):
+                return 200, {"data": [{"id": "9", "permalink": "p"}]}
+            if params["metric"] == "views":
+                return 200, {"data": [{"name": "views", "values": [{"value": 7}]}]}
+            if not self.ok:
+                return 400, {"error": {"code": 100, "message": "no"}}
+            return 200, {"data": [{"name": "ig_reels_avg_watch_time", "values": [{"value": 8100}]},
+                                  {"name": "shares", "values": [{"value": 2}]}]}
+    r = stats.results(H(True), "1", "T", T)[0]
+    assert (r["views"], r["avg_watch_ms"], r["shares"], r["reach"]) == (7, 8100, 2, None)
+    r = stats.results(H(False), "1", "T", T)[0]
+    assert r["views"] == 7 and r["avg_watch_ms"] is None
+
+
+def test_the_look_test_pairs_neighbours_and_waits_for_the_same_age():
+    import look_test as K
+    q = [{"slug": s, "look": l, "permalink": s, "status": "posted", "posted_at": f"2026-12-{d}T19:00:00+05:30"}
+         for s, l, d in (("a", "night", 16), ("b", "ledger", 17), ("c", "night", 18), ("d", "ledger", 19))]
+    hist = [("a", "2026-12-17T16:00:00+05:30", {"views": 1}), ("a", "2026-12-18T16:00:00+05:30", {"views": 100}),
+            ("a", "2026-12-30T16:00:00+05:30", {"views": 900}), ("b", "2026-12-19T16:00:00+05:30", {"views": 150}),
+            ("c", "2026-12-20T16:00:00+05:30", {"views": 90})]
+    s = K.scores(q, hist)
+    assert s["a"]["views"] == 100 and "d" not in s        # 36 h old at first, not the early or the latest count
+    assert K.pairs(q, s) == [("a", "b")]
+    assert K.verdict([(100, 150)] * 5).startswith("too early")
+    assert K.verdict([(100, 150)] * 9 + [(150, 100)] * 2).startswith("ledger")
+    assert K.verdict([(100, 110)] * 11).startswith("no clear")
