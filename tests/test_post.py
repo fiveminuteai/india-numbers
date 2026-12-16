@@ -239,6 +239,8 @@ def test_the_look_test_pairs_neighbours_and_waits_for_the_same_age():
     s = K.scores(q, hist)
     assert s["a"]["views"] == 100 and "d" not in s        # 36 h old at first, not the early or the latest count
     assert K.pairs(q, s) == [("a", "b")]
+    held = [{"slug": "x", "look": "night", "status": "posted"}, {"slug": "y", "look": "ledger", "status": "hold"}, *q]
+    assert K.pairs(held, s) == [("a", "b")]               # measles, held 17 Dec 2026
     assert K.verdict([(100, 150)] * 5).startswith("too early")
     assert K.verdict([(100, 150)] * 9 + [(150, 100)] * 2).startswith("ledger")
     assert K.verdict([(100, 110)] * 11).startswith("no clear")

@@ -42,8 +42,9 @@ def scores(queue: list[dict], hist: list) -> dict[str, dict]:
 
 
 def pairs(queue: list[dict], s: dict) -> list[tuple[str, str]]:
-    """Neighbouring (night, ledger) Reels in posting order, both scored."""
-    t = [q for q in queue if q.get("look") and q["status"] == "posted"]
+    """Neighbouring (night, ledger) Reels in queue order, both scored. A held Reel keeps its place, so it can't shift
+    the pairs after it."""
+    t = [q for q in queue if q.get("look")]
     return [(a["slug"], b["slug"]) for a, b in zip(t[::2], t[1::2])
             if a["look"] == "night" and b["look"] == "ledger" and a["slug"] in s and b["slug"] in s]
 
