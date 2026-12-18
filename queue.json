@@ -304,9 +304,10 @@
   "caption": "How many young Indians went to college in 1971?\n\nCollege students for every hundred people of college age in India: 5 in 1971, 34 in 2025.\n\nSources and the fine print are at the end.\n\nWho went to college first in your family?\n\n#indiainnumbers #india #data #education #dataviz",
   "bytes": 9443488,
   "data": "13d671f1-wa5b1298d",
-  "status": "ready",
+  "status": "hold",
   "cover": 237927,
   "card": "hundred-roots 13 Dec",
-  "look": "night"
+  "look": "night",
+  "why": "data revised"
  }
 ]
